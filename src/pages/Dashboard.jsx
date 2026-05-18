@@ -1,5 +1,6 @@
 import MainLayout from "../layouts/MainLayout";
 import { useContext } from "react";
+import { Link } from "react-router-dom";
 import { AnalysisContext } from "../context/AnalysisContext";
 import SprintChart from "../components/SprintChart";
 
@@ -22,6 +23,13 @@ export default function Dashboard() {
                     <p className="text-gray-600 mb-6">
                         Upload and analyze a sprint transcript to generate AI insights.
                     </p>
+
+                    <Link
+                        to="/upload"
+                        className="inline-block bg-gradient-to-r from-indigo-600 to-blue-500 text-white px-6 py-3 rounded-xl font-medium shadow-sm hover:shadow-md hover:opacity-95 transition"
+                    >
+                        Go to Upload
+                    </Link>
                 </div>
             </MainLayout>
         );
@@ -61,7 +69,7 @@ export default function Dashboard() {
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
                 <div className="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md hover:-translate-y-0.5 transition duration-200">
-                    <p className="text-gray-500 mb-2">Sprint Health</p>
+                    <p className="text-gray-500 mb-2">Sprint Score</p>
                     <h2 className="text-4xl font-bold">{sprintHealth}%</h2>
                 </div>
 

@@ -22,12 +22,19 @@ export default function Assistant() {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages, isThinking]);
 
-    const suggestions = [
-        "What blockers exist?",
-        "Which tasks are delayed?",
-        "Summarize sprint risks",
-        "What unresolved issues exist?",
-    ];
+    const suggestions = hasAnalysis
+        ? [
+            "Summarize the sprint in one sentence",
+            "What's the most critical blocker?",
+            "What should we prioritize next?",
+            "Who is most overloaded?",
+        ]
+        : [
+            "What blockers exist?",
+            "Which tasks are delayed?",
+            "Summarize sprint risks",
+            "What unresolved issues exist?",
+        ];
 
     const sendMessage = async (question) => {
         if (!analysisData) return;

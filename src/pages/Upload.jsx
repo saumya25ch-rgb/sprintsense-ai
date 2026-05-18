@@ -1,6 +1,6 @@
 import MainLayout from "../layouts/MainLayout";
 import LoadingAnalysis from "../components/LoadingAnalysis";
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnalysisContext } from "../context/AnalysisContext";
 import { API_ENDPOINTS } from "../services/api";
@@ -11,6 +11,11 @@ export default function Upload() {
     const [error, setError] = useState("");
     const { setAnalysisData, transcript, setTranscript } = useContext(AnalysisContext);
     const navigate = useNavigate();
+
+    // Wake the Render free-tier backend up so the first Analyze click is fast.
+    useEffect(() => {
+        fetch(API_ENDPOINTS.health).catch(() => {});
+    }, []);
 
     const handleFileUpload = async (event) => {
         const file = event.target.files[0];
