@@ -8,17 +8,27 @@ export function AnalysisProvider({children}) {
         return saved ? JSON.parse(saved) : null;
     });
 
+    const [transcript, setTranscript] = useState(() => {
+        return localStorage.getItem("transcript") ?? "";
+    });
+
     useEffect(() => {
         if(analysisData) {
             localStorage.setItem("analysisData", JSON.stringify(analysisData));
         }
     }, [analysisData]);
 
+    useEffect(() => {
+        localStorage.setItem("transcript", transcript);
+    }, [transcript]);
+
     return (
         <AnalysisContext.Provider
             value={{
-                analysisData, 
-                setAnalysisData
+                analysisData,
+                setAnalysisData,
+                transcript,
+                setTranscript,
             }}
         >
             {children}
